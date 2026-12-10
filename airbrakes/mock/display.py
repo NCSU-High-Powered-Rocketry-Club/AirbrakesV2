@@ -106,14 +106,18 @@ class FlightDisplay:
         if context_packet is None or packet is None:
             return
 
-        pitch = processor.average_pitch
-        if self._pitch_at_startup is None:
-            self._pitch_at_startup = pitch
+        pitch_drift = False
+        # Before orientation is ready, average_pitch returns 0.0, also a valid upright reading.
+        if processor._current_orientation_quaternion is not None:
+            pitch = processor.average_pitch
+            if self._pitch_at_startup is None:
+                self._pitch_at_startup = pitch
+            pitch_drift = abs(pitch - self._pitch_at_startup) > 1
         if (
             packet.invalid_fields
             or abs(processor.vertical_velocity) > 2
             or context_packet.retrieved_imu_packets > 30
-            or abs(pitch - self._pitch_at_startup) > 1
+            or pitch_drift
         ):
             print("\a", end="")  # \a is the bell character, which makes a beep sound
 
