@@ -97,7 +97,7 @@ class TestLogger:
 
     sample_ldp = LoggerDataPacket(
         state_letter="S",
-        current_position="0.0",
+        servo_extension_degrees="0.0",
         battery_volts="3.7",
         system_current_milliamps="500.0",
         timestamp_seconds=4,
@@ -151,7 +151,7 @@ class TestLogger:
         """Tests that the logger retains each processor packet's altitude source."""
         logger_packets = Logger._prepare_logger_packets(
             make_context_data_packet(state=StandbyState),
-            make_servo_data_packet(current_position=0.1),
+            make_servo_data_packet(servo_extension_degrees=0.1),
             [make_est_data_packet(), make_est_data_packet()],
             [
                 make_processor_data_packet(integrating_for_altitude="F"),
@@ -248,35 +248,35 @@ class TestLogger:
         [
             (
                 make_context_data_packet(state=StandbyState),
-                make_servo_data_packet(current_position=SERVO_MIN_EXTENSION),
+                make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION),
                 [make_raw_data_packet()],
                 [],
                 None,
             ),
             (
                 make_context_data_packet(state=StandbyState),
-                make_servo_data_packet(current_position=SERVO_MIN_EXTENSION),
+                make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION),
                 [make_est_data_packet()],
                 [make_processor_data_packet()],
                 None,
             ),
             (
                 make_context_data_packet(state=MotorBurnState),
-                make_servo_data_packet(current_position=SERVO_MIN_EXTENSION),
+                make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION),
                 [make_raw_data_packet(), make_est_data_packet()],
                 [make_processor_data_packet()],
                 None,
             ),
             (
                 make_context_data_packet(state=CoastState),
-                make_servo_data_packet(current_position=SERVO_MAX_EXTENSION),
+                make_servo_data_packet(servo_extension_degrees=SERVO_MAX_EXTENSION),
                 [make_raw_data_packet(), make_est_data_packet()],
                 [make_processor_data_packet()],
                 make_apogee_predictor_data_packet(),
             ),
             (
                 make_context_data_packet(state=CoastState),
-                make_servo_data_packet(current_position=SERVO_MAX_EXTENSION),
+                make_servo_data_packet(servo_extension_degrees=SERVO_MAX_EXTENSION),
                 [make_raw_data_packet()],
                 [],
                 make_apogee_predictor_data_packet(),
@@ -356,7 +356,7 @@ class TestLogger:
         """
         # Setup packets
         context_packet = make_context_data_packet(state=StandbyState)
-        servo_packet = make_servo_data_packet(current_position=SERVO_MIN_EXTENSION)
+        servo_packet = make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION)
         imu_data_packets = [make_raw_data_packet()]
         apogee_predictor_data_packets = make_apogee_predictor_data_packet()
 
@@ -400,7 +400,7 @@ class TestLogger:
         """
         # Setup packets
         context_packet = make_context_data_packet(state=StandbyState)
-        servo_packet = make_servo_data_packet(current_position=SERVO_MIN_EXTENSION)
+        servo_packet = make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION)
         imu_data_packets = [make_raw_data_packet()]
         apogee_predictor_data_packets = make_apogee_predictor_data_packet()
 
@@ -451,7 +451,7 @@ class TestLogger:
         # Setup packets
         context_standby = make_context_data_packet(state=StandbyState)
         context_motor = make_context_data_packet(state=MotorBurnState)
-        servo_packet = make_servo_data_packet(current_position=SERVO_MIN_EXTENSION)
+        servo_packet = make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION)
 
         imu_data_packets = [make_raw_data_packet()]
         apogee_predictor_data_packet = make_apogee_predictor_data_packet()
@@ -526,7 +526,7 @@ class TestLogger:
         """
         # Setup the specific packets for this test
         context_packet = make_context_data_packet(state=LandedState)
-        servo_packet = make_servo_data_packet(current_position=SERVO_MIN_EXTENSION)
+        servo_packet = make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION)
         imu_data_packets = [make_raw_data_packet()]
         apogee_predictor_data_packet = None
 
@@ -609,7 +609,7 @@ class TestLogger:
         """
         # Prepare sample data packets
         context_packet = make_context_data_packet(state=MotorBurnState)  # Avoid buffering
-        servo_packet = make_servo_data_packet(current_position=SERVO_MIN_EXTENSION)
+        servo_packet = make_servo_data_packet(servo_extension_degrees=SERVO_MIN_EXTENSION)
         imu_data_packets = [make_raw_data_packet()]
         processor_data_packets = []
 

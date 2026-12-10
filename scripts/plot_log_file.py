@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Interactive Plotly viewer for Airbrakes CSV logs.
+"""
+Interactive Plotly viewer for Airbrakes CSV logs.
 
 Usage:
     python scripts/plot_log_file.py path-to-log.csv
@@ -25,6 +26,7 @@ DEFAULT_TRACES = [
     ("vertical_velocity_meters_per_s", "Vertical Velocity (m/s)"),
     ("estCompensatedAccelZ", "Estimated Z Acceleration (m/s^2)"),
     ("predicted_apogee", "Predicted Apogee (m)"),
+    ("servo_extension_degrees", "Airbrake Position"),
     ("current_position", "Airbrake Position"),
 ]
 
