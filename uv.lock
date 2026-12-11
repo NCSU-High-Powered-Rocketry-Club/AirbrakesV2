@@ -124,8 +124,7 @@ dependencies = [
     { name = "gpiozero" },
     { name = "hprm" },
     { name = "lewanlib" },
-    { name = "mscl-rs", version = "0.2.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
-    { name = "mscl-rs", version = "0.2.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
+    { name = "mscl-rs" },
     { name = "msgspec" },
     { name = "numpy" },
     { name = "numpy-quaternion" },
@@ -173,8 +172,7 @@ requires-dist = [
     { name = "hprm", specifier = ">=0.2.0" },
     { name = "lewanlib", specifier = "==0.1.1" },
     { name = "lgpio", marker = "extra == 'encoder'", specifier = ">=0.2.2.0" },
-    { name = "mscl-rs", marker = "sys_platform != 'win32'", specifier = "==0.2.0" },
-    { name = "mscl-rs", marker = "sys_platform == 'win32'", specifier = "==0.2.1" },
+    { name = "mscl-rs", specifier = "==0.2.1" },
     { name = "msgspec" },
     { name = "numpy" },
     { name = "numpy-quaternion", specifier = ">=2024.0.10" },
@@ -536,38 +534,15 @@ wheels = [
 
 [[package]]
 name = "mscl-rs"
-version = "0.2.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'aarch64' and sys_platform == 'emscripten'",
-    "platform_machine == 'aarch64' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "platform_machine == 'x86_64' and sys_platform == 'emscripten'",
-    "platform_machine == 'x86_64' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "platform_machine == 'AMD64' and sys_platform == 'emscripten'",
-    "platform_machine == 'AMD64' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "platform_machine != 'AMD64' and platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'emscripten'",
-    "platform_machine != 'AMD64' and platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/42/3c/e44f1be703b1de8b61127953779a1a4d45b74575cb6a6f118ba577d385dc/mscl_rs-0.2.0.tar.gz", hash = "sha256:08627bb22dcb0cecaf16858b4e3102aa2eaed962eab7c61bc13d6534beaa6a60", size = 621090, upload-time = "2025-12-08T09:20:24.333Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/a4/8be249680073a8a8480c8102ab5fd7942da9bdad6a85d132770da845dd2c/mscl_rs-0.2.0-cp314-cp314-manylinux_2_31_aarch64.whl", hash = "sha256:11871f4abbce73527b3fe4fce24e9cc0a77ddbd9bbfca28d2754b8029159f4fd", size = 328036, upload-time = "2025-12-08T09:15:24.45Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/70/682021b9c4fb0ba6ee7127ce0260bd11eea4cde3ef2dba3a24e648e78eed/mscl_rs-0.2.0-cp314-cp314-manylinux_2_34_x86_64.whl", hash = "sha256:22f9356d9055ea6402922147de90778aaf96e96a31970de96275d4ff80cadb4f", size = 385144, upload-time = "2025-12-08T09:20:19.788Z" },
-    { url = "https://files.pythonhosted.org/packages/30/a1/5f5a4887c9c97c5a4d528c1d2a8fd0f04abcebe02594e433d46bc91d232a/mscl_rs-0.2.0-cp314-cp314t-manylinux_2_31_aarch64.whl", hash = "sha256:129ec2a2429b0e6dc04db81762890023d1b2ba768095c3f84dade42d4e4e4372", size = 327604, upload-time = "2025-12-08T09:20:14.987Z" },
-    { url = "https://files.pythonhosted.org/packages/17/69/0cb3a3b8306a65a76ac19b31ec31ef36cee7f74a0da8d6ea634f8ce095bf/mscl_rs-0.2.0-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:dd1c9bf00f6eb1723c0bab18ce98b8156c4ece67d59525f1e1bd13bbd35d5537", size = 385378, upload-time = "2025-12-08T09:20:21.852Z" },
-]
-
-[[package]]
-name = "mscl-rs"
 version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'aarch64' and sys_platform == 'win32'",
-    "platform_machine == 'x86_64' and sys_platform == 'win32'",
-    "platform_machine == 'AMD64' and sys_platform == 'win32'",
-    "platform_machine != 'AMD64' and platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'win32'",
-]
+sdist = { url = "https://files.pythonhosted.org/packages/5f/3f/6812d10e5d62b4d3b6fb2c72b87aa33386557df215b45dcd4a96422a7540/mscl_rs-0.2.1.tar.gz", hash = "sha256:d464c140db8f5bc753690e2fd9400fc0da58628f36dd435cd51f3481e436d0fe", size = 619371, upload-time = "2026-12-11T01:04:27.656Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/d2/d4/b49aecdd9a2ae4a09171dcb744753f6f557267a41df64a68d39836ab9f57/mscl_rs-0.2.1-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:8da926d6d9748ce0620934dd44ce442896860bfe74cd41b018dbea213aa24551", size = 375581, upload-time = "2026-12-11T01:04:22.608Z" },
+    { url = "https://files.pythonhosted.org/packages/89/42/fd1d790a365a96ca16bf75a9f396a22bf475c93dd8a15ca2ac073bdb4227/mscl_rs-0.2.1-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:5a5c842c6aa4d6db5dddc11cb9ee27b0053b439214f5e7e504c09ed50213fbf1", size = 374561, upload-time = "2026-12-11T01:04:24.036Z" },
     { url = "https://files.pythonhosted.org/packages/e2/c9/0d2d0c05f98eb20807041cc4bff8c1e439e006c2082cf008650943a2673f/mscl_rs-0.2.1-cp314-cp314-win_amd64.whl", hash = "sha256:7576cde6699700259f5eb9fe6971dfddd85a1295373c3e0862975236f72d20fc", size = 225374, upload-time = "2026-12-11T00:48:48.065Z" },
+    { url = "https://files.pythonhosted.org/packages/01/a5/0056bc396a44f06cf88f85f39dbd3c2b218c5fdfc8c702ab96821d8619ff/mscl_rs-0.2.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:f0724ad6cdc5e237e167b8314ce667697b73f01c49a0537cfb53b3b3ba2fd713", size = 373808, upload-time = "2026-12-11T01:04:25.222Z" },
+    { url = "https://files.pythonhosted.org/packages/14/2b/b57b3daf984a6614ce7ac10398937ec9a05df798e5c039187852a7d6b1fa/mscl_rs-0.2.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:d8d96ddbeb104fe079f22f56f4e5bfc08793f107f84f9f37700d337ad9c13bcf", size = 374361, upload-time = "2026-12-11T01:04:26.509Z" },
     { url = "https://files.pythonhosted.org/packages/72/a1/844e33368d3df5b48b32fd508eb93455d9b893fa210873e4ddc9b0d88f07/mscl_rs-0.2.1-cp314-cp314t-win_amd64.whl", hash = "sha256:345ad9fe131c987730114455f040d4b2f67f96b278c4f2eacefe36b15b6a4a1d", size = 224482, upload-time = "2026-12-11T00:48:49.057Z" },
 ]
 
