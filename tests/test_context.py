@@ -45,6 +45,21 @@ class TestContext:
         assert not context.shutdown_requested
         assert not context.est_data_packets
 
+    def test_cpu_temperature_sampling(self, context, tmp_path, monkeypatch):
+        sensor = tmp_path / "temp"
+        monkeypatch.setattr("airbrakes.context.CPU_TEMPERATURE_PATH", sensor)
+        sensor.write_text("42750")
+        context.generate_data_packets()
+        assert context.context_data_packet.cpu_temperature_celsius == 42.75
+
+        sensor.unlink()
+        context.generate_data_packets()
+        assert context.context_data_packet.cpu_temperature_celsius == 42.75
+
+        context._next_temperature_sample = 0.0
+        context.generate_data_packets()
+        assert context.context_data_packet.cpu_temperature_celsius is None
+
     def test_set_extension(self, context):
         # Hardcoded calculated values, based on MIN_EXTENSION and MAX_EXTENSION in constants.py
         context.extend_airbrakes(0.0)
@@ -165,7 +180,7 @@ class TestContext:
             asserts.append(ctx_dp.queued_imu_packets >= 0)
             asserts.append(ctx_dp.apogee_predictor_queue_size >= 0)
             asserts.append(ctx_dp.update_timestamp_ns == pytest.approx(time.time_ns(), rel=1e9))
-            asserts.append(servo_dp.current_position == SERVO_MAX_EXTENSION)
+            asserts.append(servo_dp.servo_extension_degrees == SERVO_MAX_EXTENSION)
             asserts.append(imu_data_packets[0].timestamp == pytest.approx(time.time_ns(), rel=1e9))
             asserts.append(apg_dps is not None)
             asserts.append(apg_dps == make_apogee_predictor_data_packet())
@@ -487,7 +502,7 @@ class TestContext:
         assert context.context_data_packet.update_timestamp_ns == pytest.approx(
             time.time_ns(), rel=1e9
         )
-        assert context.servo_data_packet.current_position == SERVO_MIN_EXTENSION
+        assert context.servo_data_packet.servo_extension_degrees == SERVO_MIN_EXTENSION
 
     def test_benchmark_airbrakes_update(self, context, benchmark, random_data_mock_imu):
         """Benchmark the update method of the airbrakes system."""

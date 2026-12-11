@@ -122,9 +122,9 @@ class Servo(BaseServo):
 
     def get_servo_data_packet(self) -> ServoDataPacket:
         return ServoDataPacket(
-            current_position=self.servo_extension,
+            servo_extension_degrees=self.servo_extension,
             system_current_milliamps=self.system_current_milliamps,
             battery_volts=self.battery_volts,
-            voltage=self.servo_voltage,
-            current_temp=self.servo_temp,
+            servo_voltage_volts=self.servo_voltage,
+            servo_temperature_celsius=self.servo_temp,
         )

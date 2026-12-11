@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from airbrakes.constants import (
@@ -29,6 +30,9 @@ if TYPE_CHECKING:
     from airbrakes.state import State
 
 
+CPU_TEMPERATURE_PATH = Path("/sys/class/thermal/thermal_zone0/temp")
+
+
 class Context:
     """
     Manages the state machine for the rocket's air brakes system, keeping
@@ -40,6 +44,8 @@ class Context:
     """
 
     __slots__ = (
+        "_cpu_temperature_celsius",
+        "_next_temperature_sample",
         "apogee_predictor",
         "context_data_packet",
         "data_processor",
@@ -82,6 +88,8 @@ class Context:
             predicts what the apogee of the rocket will be based on the
             processed data.
         """
+        self._cpu_temperature_celsius: float | None = None
+        self._next_temperature_sample = 0.0
         self.servo = servo
         self.imu = imu
         self.logger = logger
@@ -228,7 +236,16 @@ class Context:
         """
         # Create a Context Data Packet to log the current state and queue information of the
         # Airbrakes program.
+        now = time.monotonic()
+        if now >= self._next_temperature_sample:
+            self._next_temperature_sample = now + 1.0
+            try:
+                self._cpu_temperature_celsius = int(CPU_TEMPERATURE_PATH.read_text()) / 1000
+            except OSError, ValueError:
+                self._cpu_temperature_celsius = None
+
         self.context_data_packet = ContextDataPacket(
+            cpu_temperature_celsius=self._cpu_temperature_celsius,
             state=type(self.state),
             retrieved_imu_packets=len(self.imu_data_packets),
             queued_imu_packets=self.imu.queued_imu_packets,

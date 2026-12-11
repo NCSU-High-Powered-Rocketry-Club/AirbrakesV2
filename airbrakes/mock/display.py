@@ -57,7 +57,9 @@ class FlightDisplay:
         self._start_time = 0.0  # Time since the replay started (first packet received)
         self._running = False
         self._args = args
-        self._pitch_at_startup: float = 0.0  # The calculated pitch in degrees in StandbyState
+        self._pitch_at_startup: float | None = (
+            None  # The calculated pitch in degrees in StandbyState
+        )
 
         # daemon threads are killed when the main thread exits.
         self._display_update_thread = threading.Thread(
@@ -98,22 +100,25 @@ class FlightDisplay:
         This is most useful on real flights, where it is hard to see the
         display due to sunlight.
         """
-        has_large_velocity = False
-        imu_queue_backlog = False
-
-        # If the absolute value of our velocity is large in standby state, we have a problem:
-        if abs(self._context.data_processor.vertical_velocity) > 2:
-            has_large_velocity = True
-
-        # If we have too many packets in one iteration, that means the IMU is producing data faster
-        # # than we can consume it, which is a problem:
+        processor = self._context.data_processor
+        packet = processor._last_data_packet
         context_packet = self._context.context_data_packet
-        if context_packet is None:
-            raise RuntimeError("Cannot inspect IMU health before receiving a context packet.")
-        if context_packet.retrieved_imu_packets > 30:
-            imu_queue_backlog = True
+        if context_packet is None or packet is None:
+            return
 
-        if has_large_velocity or imu_queue_backlog:
+        pitch_drift = False
+        # Before orientation is ready, average_pitch returns 0.0, also a valid upright reading.
+        if processor._current_orientation_quaternion is not None:
+            pitch = processor.average_pitch
+            if self._pitch_at_startup is None:
+                self._pitch_at_startup = pitch
+            pitch_drift = abs(pitch - self._pitch_at_startup) > 1
+        if (
+            packet.invalid_fields
+            or abs(processor.vertical_velocity) > 2
+            or context_packet.retrieved_imu_packets > 30
+            or pitch_drift
+        ):
             print("\a", end="")  # \a is the bell character, which makes a beep sound
 
     def update_display(self) -> None:
@@ -195,13 +200,25 @@ class FlightDisplay:
 
         # Adds additional info to the display if -v was specified
         if self._args.verbose:
+            packet = data_processor._last_data_packet
+            invalid_fields = packet.invalid_fields if packet else None
+            temperature = context_packet.cpu_temperature_celsius
+            cpu_display = f"{temperature:.1f} degC" if temperature is not None else "N/A"
+            fetched_from_imu = (
+                context_packet.imu_packets_per_cycle if self._args.mode == "real" else "N/A"
+            )
             output.extend(
                 [
                     f"{Y}{'=' * 18} DEBUG INFO {'=' * 17}{RESET}",
+                    f"Average pitch:                   {G}{data_processor.average_pitch:<10.2f}{RESET} {R}deg{RESET}",  # noqa: E501
+                    f"Pi CPU temperature:              {G}{cpu_display:<10}{RESET}",
                     f"Average acceleration:            {G}{data_processor.average_vertical_acceleration:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
-                    f"Voltage (volts):                 {G}{self._context.servo.battery_volts:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
-                    f"Current (mA):                    {G}{self._context.servo.system_current_milliamps:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
+                    f"Battery voltage:                 {G}{self._context.servo.battery_volts:<10.2f}{RESET} {R}V{RESET}",  # noqa: E501
+                    f"System current:                  {G}{self._context.servo.system_current_milliamps:<10.2f}{RESET} {R}mA{RESET}",  # noqa: E501
                     f"Predicted apogee:                {G}{self._context.most_recent_apogee_predictor_data_packet.predicted_apogee if self._context.most_recent_apogee_predictor_data_packet else 0:<10.2f}{RESET} {R}m{RESET}",  # noqa: E501
+                    f"Invalid fields:                  {R if invalid_fields else G}{invalid_fields or 'None'}{RESET}\033[K",  # noqa: E501
+                    f"IMU Data Queue Size:             {G}{context_packet.queued_imu_packets:<10}{RESET} {R}packets{RESET}",  # noqa: E501
+                    f"Fetched packets from IMU:        {G}{fetched_from_imu:<10}{RESET} {R}packets{RESET}",  # noqa: E501
                     f"Fetched packets in Main:         {G}{fetched_packets_in_main:<10}{RESET} {R}packets{RESET}",  # noqa: E501
                     f"Log buffer size:                 {G}{len(self._context.logger._log_buffer):<10}{RESET} {R}packets{RESET}",  # noqa: E501
                     # Use htop -H -p <PID> to see thread CPU usage

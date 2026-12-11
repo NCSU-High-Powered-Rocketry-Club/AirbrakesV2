@@ -48,3 +48,5 @@ class ContextDataPacket(msgspec.Struct, array_like=True, kw_only=True):
     This is used to compare the time difference between what is reported by the IMU, and when we
     finished processing the data packet.
     """
+
+    cpu_temperature_celsius: float | None = None
