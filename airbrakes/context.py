@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from airbrakes.constants import (
     BUSY_WAIT_SECONDS,
+    CPU_TEMPERATURE_PATH,
     SERVO_EXTENSION_TOLERANCE,
     SERVO_MIN_EXTENSION,
 )
@@ -28,9 +28,6 @@ if TYPE_CHECKING:
     from airbrakes.data_handling.packets.processor_data_packet import ProcessorDataPacket
     from airbrakes.data_handling.packets.servo_data_packet import ServoDataPacket
     from airbrakes.state import State
-
-
-CPU_TEMPERATURE_PATH = Path("/sys/class/thermal/thermal_zone0/temp")
 
 
 class Context:

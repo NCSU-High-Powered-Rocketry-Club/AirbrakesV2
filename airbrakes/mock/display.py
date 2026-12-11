@@ -107,7 +107,7 @@ class FlightDisplay:
             return
 
         pitch_drift = False
-        # Before orientation is ready, average_pitch returns 0.0, also a valid upright reading.
+        # We don't want to check for pitch drift unless we have a calculated pitch
         if processor._current_orientation_quaternion is not None:
             pitch = processor.average_pitch
             if self._pitch_at_startup is None:
