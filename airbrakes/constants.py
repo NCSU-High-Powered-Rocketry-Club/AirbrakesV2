@@ -59,10 +59,10 @@ MAX_AIRBRAKE_FORCE_LBS = 160.0
 were able to extend/retract a couple of times at 180 lbf before eventually the servo stopped working
 maybe due to thermal throttling."""
 
-SERVO_MIN_EXTENSION = 99
+SERVO_MIN_EXTENSION = 78
 """The minimum extension of the servo, which corresponds to the airbrakes being fully retracted."""
 
-SERVO_MAX_EXTENSION = 132
+SERVO_MAX_EXTENSION = 107
 """The maximum extension of the servo, which corresponds to the airbrakes being fully extended."""
 
 SERVO_EXTENSION_TOLERANCE = 2
@@ -166,7 +166,7 @@ lose data.
 # IMU Configuration
 # -------------------------------------------------------
 
-IMU_PORT = "/dev/ttyACM0"
+IMU_PORT = "/dev/ttyACM1"
 """The serial port connected to the IMU."""
 
 # TODO: Verify this sampling period against the frequency used in log capacity calculations.
@@ -232,7 +232,7 @@ it to have landed.
 # Apogee Prediction Configuration
 # -------------------------------------------------------
 
-TARGET_APOGEE_METERS = convert_ft_to_m(40.0)
+TARGET_APOGEE_METERS = convert_ft_to_m(5000.0)
 """The target apogee in meters that we want the rocket to reach.
 
 This is used with our bang-bang controller to determine when to extend

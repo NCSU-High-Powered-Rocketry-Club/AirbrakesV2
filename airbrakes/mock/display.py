@@ -199,6 +199,7 @@ class FlightDisplay:
                 [
                     f"{Y}{'=' * 18} DEBUG INFO {'=' * 17}{RESET}",
                     f"Average acceleration:            {G}{data_processor.average_vertical_acceleration:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
+                    f"Average pitch:                   {G}{data_processor.average_pitch:<10.2f}{RESET} {R}degrees{RESET}",  # noqa: E501
                     f"Voltage (volts):                 {G}{self._context.servo.battery_volts:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
                     f"Current (mA):                    {G}{self._context.servo.system_current_milliamps:<10.2f}{RESET} {R}m/s^2{RESET}",  # noqa: E501
                     f"Predicted apogee:                {G}{self._context.most_recent_apogee_predictor_data_packet.predicted_apogee if self._context.most_recent_apogee_predictor_data_packet else 0:<10.2f}{RESET} {R}m{RESET}",  # noqa: E501
