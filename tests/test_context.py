@@ -52,11 +52,11 @@ class TestContext:
         context.generate_data_packets()
         assert context.context_data_packet.cpu_temperature_celsius == 42.75
 
-        sensor.unlink()
+        sensor.write_text("43000")
         context.generate_data_packets()
-        assert context.context_data_packet.cpu_temperature_celsius == 42.75
+        assert context.context_data_packet.cpu_temperature_celsius == 43.0
 
-        context._next_temperature_sample = 0.0
+        sensor.unlink()
         context.generate_data_packets()
         assert context.context_data_packet.cpu_temperature_celsius is None
 
