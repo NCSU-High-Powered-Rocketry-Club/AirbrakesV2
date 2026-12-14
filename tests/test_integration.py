@@ -226,7 +226,7 @@ class TestIntegration:
         # Read the log file into a polars DataFrame
         df = pl.read_csv(
             ab.logger.log_path,
-            schema_overrides={"current_position": pl.Float64},  # Old log files have this as an int
+            schema_overrides={"servo_extension_degrees": pl.Float64},
         )
 
         # Check if all headers were logged
@@ -297,7 +297,7 @@ class TestIntegration:
         # Check if extensions are within the valid range for all rows
         all_extensions_valid = (
             df.select(
-                pl.col("current_position")
+                pl.col("servo_extension_degrees")
                 .cast(pl.Float64)
                 .is_between(SERVO_MIN_EXTENSION, SERVO_MAX_EXTENSION, closed="both")
             )

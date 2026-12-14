@@ -12,9 +12,9 @@ class LoggerDataPacket(msgspec.Struct, array_like=True, kw_only=True):
     state_letter: str | None
 
     # Fields from ServoDataPacket
-    current_position: float | None = None
-    current_temp: float | None = None
-    voltage: float | None = None
+    servo_extension_degrees: float | None = None
+    servo_temperature_celsius: float | None = None
+    servo_voltage_volts: float | None = None
     system_current_milliamps: float | None = None
     battery_volts: float | None = None
 
@@ -82,3 +82,5 @@ class LoggerDataPacket(msgspec.Struct, array_like=True, kw_only=True):
     apogee_predictor_queue_size: int | None = None
     imu_packets_per_cycle: int | None = None
     update_timestamp_ns: int | None = None
+
+    cpu_temperature_celsius: float | None = None

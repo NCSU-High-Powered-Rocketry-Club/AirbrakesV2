@@ -99,6 +99,11 @@ SERVO_SWITCH_PIN = 26
 The GPIO pin which controls the servo switch which is wired via Airbender
 """
 
+CPU_TEMPERATURE_PATH = Path("/sys/class/thermal/thermal_zone0/temp")
+"""
+The path for the CPU Temperature's field
+"""
+
 # -------------------------------------------------------
 # Buzzer Configuration
 # -------------------------------------------------------

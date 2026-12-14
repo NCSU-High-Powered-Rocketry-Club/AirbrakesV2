@@ -149,11 +149,11 @@ class TestBaseServo:
     def test_get_servo_data_packet(self, servo):
         """Tests that the mock servo data packet returns a safe default."""
         packet = servo.get_servo_data_packet()
-        assert packet.current_position == SERVO_MIN_EXTENSION
+        assert packet.servo_extension_degrees == SERVO_MIN_EXTENSION
         assert packet.system_current_milliamps == 0.0
         assert packet.battery_volts == 0.0
-        assert packet.voltage == 0.0
-        assert packet.current_temp == 0.0
+        assert packet.servo_voltage_volts == 0.0
+        assert packet.servo_temperature_celsius == 0.0
 
 
 class TestServo:
@@ -291,11 +291,11 @@ class TestServo:
         assert servo.servo_temp == 25.0
 
         packet = servo.get_servo_data_packet()
-        assert packet.current_position == 42.0
+        assert packet.servo_extension_degrees == 42.0
         assert packet.system_current_milliamps == 350.0
         assert packet.battery_volts == 12.1
-        assert packet.voltage == 7.4
-        assert packet.current_temp == 25.0
+        assert packet.servo_voltage_volts == 7.4
+        assert packet.servo_temperature_celsius == 25.0
 
         servo.stop()
         assert not servo.is_powered

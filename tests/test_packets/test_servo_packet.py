@@ -6,9 +6,9 @@ from airbrakes.data_handling.packets.servo_data_packet import ServoDataPacket
 @pytest.fixture
 def servo_packet():
     return ServoDataPacket(
-        current_position=0.5,
-        current_temp=25.0,
-        voltage=3.7,
+        servo_extension_degrees=0.5,
+        servo_temperature_celsius=25.0,
+        servo_voltage_volts=3.7,
         system_current_milliamps=500.0,
         battery_volts=3.7,
     )
@@ -19,9 +19,9 @@ class TestServoDataPacket:
 
     def test_init(self, servo_packet):
         packet = servo_packet
-        assert packet.current_position == 0.5
-        assert packet.current_temp == 25.0
-        assert packet.voltage == 3.7
+        assert packet.servo_extension_degrees == 0.5
+        assert packet.servo_temperature_celsius == 25.0
+        assert packet.servo_voltage_volts == 3.7
         assert packet.system_current_milliamps == 500.0
         assert packet.battery_volts == 3.7
 

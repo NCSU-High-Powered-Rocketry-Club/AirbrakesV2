@@ -250,20 +250,6 @@ class DataProcessor:
             [data_packet.estPressureAlt for data_packet in self._data_packets],
         )
 
-        # This is us getting the rocket's initial orientation
-        # Convert initial orientation quaternion array to a scipy Rotation object
-        # This will automatically normalize the quaternion as well:
-        self._current_orientation_quaternion = quaternion.from_float_array(
-            np.array(
-                [
-                    self._last_data_packet.estOrientQuaternionW,
-                    self._last_data_packet.estOrientQuaternionX,
-                    self._last_data_packet.estOrientQuaternionY,
-                    self._last_data_packet.estOrientQuaternionZ,
-                ]
-            ),
-        )
-
         # Get the longitudinal axis the IMU is on:
         gravity_vector = np.array(
             [
@@ -280,6 +266,18 @@ class DataProcessor:
         longitudinal_axis = np.zeros(4)
         longitudinal_axis[dominant_axis_idx + 1] = np.sign(gravity_vector[dominant_axis_idx])
         self._longitudinal_axis = quaternion.from_float_array(longitudinal_axis)
+
+        # Publish the orientation once the longitudinal axis is ready for pitch calculations.
+        self._current_orientation_quaternion = quaternion.from_float_array(
+            np.array(
+                [
+                    self._last_data_packet.estOrientQuaternionW,
+                    self._last_data_packet.estOrientQuaternionX,
+                    self._last_data_packet.estOrientQuaternionY,
+                    self._last_data_packet.estOrientQuaternionZ,
+                ]
+            ),
+        )
 
     def _calculate_current_altitudes(self) -> npt.NDArray[np.float64]:
         """

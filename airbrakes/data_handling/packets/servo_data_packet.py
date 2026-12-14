@@ -8,15 +8,15 @@ class ServoDataPacket(msgspec.Struct, tag=True, array_like=True):
     A data packet containing information about the servo's current state.
     """
 
-    current_position: float
+    servo_extension_degrees: float
     """
     The current position of the servo.
     """
-    current_temp: float
+    servo_temperature_celsius: float
     """
     The current temperature of the servo.
     """
-    voltage: float
+    servo_voltage_volts: float
     """
     The voltage of the servo.
     """

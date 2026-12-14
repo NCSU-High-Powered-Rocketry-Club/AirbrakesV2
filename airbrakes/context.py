@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from airbrakes.constants import (
     BUSY_WAIT_SECONDS,
+    CPU_TEMPERATURE_PATH,
     SERVO_EXTENSION_TOLERANCE,
     SERVO_MIN_EXTENSION,
 )
@@ -180,7 +181,7 @@ class Context:
         # Update the state machine based on the latest processed data
         self.state.update()
 
-        # Create context Data Packets representing the current state of the air brakes system:
+        # Create context and servo packets representing the current state of the air brakes system
         self.generate_data_packets()
 
         # This if statement is just because of an IDE issue, it's not possible for them to be
@@ -226,9 +227,14 @@ class Context:
         Generates the Context Data Packet and Servo Data Packet to be
         logged.
         """
-        # Create a Context Data Packet to log the current state and queue information of the
-        # Airbrakes program.
+        try:
+            # We divide by 1000 to convert millidegrees to Celsius
+            cpu_temperature_celsius = int(CPU_TEMPERATURE_PATH.read_text()) / 1000
+        except OSError, ValueError:
+            cpu_temperature_celsius = None
+
         self.context_data_packet = ContextDataPacket(
+            cpu_temperature_celsius=cpu_temperature_celsius,
             state=type(self.state),
             retrieved_imu_packets=len(self.imu_data_packets),
             queued_imu_packets=self.imu.queued_imu_packets,

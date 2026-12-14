@@ -20,7 +20,7 @@ dependencies = [
     # `dtoverlay=pwm-2chan` in /boot/firmware/config.txt.
     "rpi-hardware-pwm>=0.3.0",
     "hprm>=0.2.0",
-    "mscl-rs==0.2.0",
+    "mscl-rs==0.2.1",
     "pi-ina219>=1.4.1",
     "gpiod>=2.4.2; platform_system == 'Linux'",
     "lewanlib==0.1.1",
@@ -54,7 +54,7 @@ dev = [
     "plotly",
     "textual-plot>=0.10.1",
     "textual-dev>=1.8.0",
-    "textual-speedups>=0.2.1",
+    "textual-speedups>=0.2.1; sys_platform != 'win32'",
 ]
 
 profiling = [
