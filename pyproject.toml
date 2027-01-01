@@ -3,7 +3,7 @@ name = "AirbrakesV2"
 description = "Logic for air brakes as a part of the NASA Student Launch Competition"
 # We use Python 3.14t only! There is currently no way to specify this in pyproject.toml
 requires-python = ">=3.14, <3.15"
-version = "3.1.0"
+version = "3.1.1"
 readme = "README.md"
 dependencies = [
     "gpiozero",
@@ -20,7 +20,7 @@ dependencies = [
     # `dtoverlay=pwm-2chan` in /boot/firmware/config.txt.
     "rpi-hardware-pwm>=0.3.0",
     "hprm>=0.2.0",
-    "mscl-rs==0.2.0",
+    "mscl-rs==0.2.1",
     "pi-ina219>=1.4.1",
     "gpiod>=2.4.2; platform_system == 'Linux'",
     "lewanlib==0.1.1",
